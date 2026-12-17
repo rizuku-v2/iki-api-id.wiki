@@ -17,6 +17,15 @@
 2. Tunggu success → tarball `enriched-regencies-{kode}.tar.gz` di rilis `prov-{kode}`.
 3. Actions → `sync-national.yml` → mode `national-enriched`, tambah kode ke daftar.
 
+## Aturan main bersamaan
+
+- Satu provinsi, satu enrich dalam satu waktu (diantrekan otomatis per provinsi).
+- Jangan jalankan enrich saat sync nasional berjalan: overlay mengunduh
+  tarball yang sedang di-upload ulang bisa gagal (ada retry 3x, lalu lewati
+  dengan WARN; GPS provinsi itu kosong di build tersebut).
+- Publish gagal bila ada kab hilang (gate kelengkapan). Lihat log
+  `HILANG:` lalu trigger ulang provinsi itu; jangan bypass gate.
+
 ## Darurat: upstream mati/berubah
 
 1. Cek `health-monitor` log + `npm run probe` lokal.
@@ -27,4 +36,6 @@
 ## Cache & artefak
 
 - Cache Actions: baseline diff + enrich per-provinsi (hemat re-scrape).
+- `data/baselines/` tidak di-track git (22MB+, diregenerasi tiap build; CI
+  pakai cache, klon segar mulai dari diff "semua baru" lalu normal).
 - Artefak shard mentah: retensi 3 hari (debug saja, bukan sumber kebenaran).
