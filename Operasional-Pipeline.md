@@ -4,8 +4,9 @@
 
 | Workflow | Kapan | Fungsi |
 |---|---|---|
-| `sync-national.yml` (`national-index`) | Bulanan (cron tgl 1) | Scrape segar + build + deploy Pages + rilis `latest` |
-| `sync-national.yml` (`national-enriched`) | Manual pasca-enrich | Sama + merge tarball `prov-*` |
+| `sync-national.yml` (jadwal) | Bulanan (cron tgl 1) | **national-enriched 38 provinsi otomatis** (cron tak punya inputs → resolve step paksa overlay agar GPS tak terhapus) |
+| `sync-national.yml` (`national-index`) | Manual | Scrape segar + build + deploy Pages + rilis `latest` TANPA overlay (GPS nol — hanya untuk darurat) |
+| `sync-national.yml` (`national-enriched`) | Manual pasca-enrich | Sama + merge tarball `prov-*` (default: 38 provinsi) |
 | `enrich-rolling.yml` | Manual per provinsi | GPS/detail per sekolah → rilis `prov-{kode}` |
 | `health-monitor.yml` | Harian 00:00 UTC | Probe upstream + smoke Pages |
 | CI + Preview Check | Tiap push `main` | doctor, 61 test, build sampel (tanpa deploy) |
